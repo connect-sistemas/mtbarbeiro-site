@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MTBARBEIRO — Barbearia no Henrique Jorge, Fortaleza | Agende seu horário</title>
+<meta name="description" content="MTBARBEIRO no Henrique Jorge, Fortaleza/CE: corte, barba, combo e sobrancelha. Veja os serviços e agende seu horário pelo WhatsApp.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="MTBARBEIRO — Barbearia no Henrique Jorge, Fortaleza | Agende seu horário">
+<meta property="og:description" content="MTBARBEIRO no Henrique Jorge, Fortaleza/CE: corte, barba, combo e sobrancelha. Veja os serviços e agende seu horário pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://connect-sistemas.github.io/mtbarbeiro-site/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://connect-sistemas.github.io/mtbarbeiro-site/">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BarberShop","name":"MTBARBEIRO","address":{"@type":"PostalAddress","streetAddress":"Rua Professor Edgar de Arruda, 1654","addressLocality":"Fortaleza","addressRegion":"CE","addressNeighborhood":"Henrique Jorge"},"url":"https://connect-sistemas.github.io/mtbarbeiro-site/","sameAs":["https://www.instagram.com/_mt08571"]}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0a0a0a;color:#f5f0e6;line-height:1.5}
+header{background:linear-gradient(180deg,#000,#1a1405);text-align:center;padding:44px 20px 30px;border-bottom:2px solid #c9a227}
+header h1{font-size:2.2rem;letter-spacing:3px;color:#c9a227}
+header p{color:#d8cfb8;margin-top:6px}
+.btn{display:inline-block;background:#c9a227;color:#000;font-weight:bold;padding:13px 26px;border-radius:30px;text-decoration:none;margin-top:18px;border:none;cursor:pointer;font-size:1rem}
+section{max-width:860px;margin:0 auto;padding:32px 20px}
+h2{color:#c9a227;letter-spacing:2px;margin-bottom:18px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.card{background:#161616;border:1px solid #333;border-radius:12px;padding:20px;text-align:center}
+.card h3{font-size:1.05rem}
+.preco{color:#c9a227;font-size:1.3rem;font-weight:bold;margin-top:8px}
+form{display:grid;gap:12px;max-width:480px;margin:0 auto}
+label{font-size:.9rem;color:#d8cfb8}
+input,select{width:100%;padding:12px;border-radius:8px;border:1px solid #444;background:#161616;color:#fff;margin-top:4px}
+iframe{width:100%;height:300px;border:0;border-radius:12px}
+footer{text-align:center;padding:26px 20px;color:#999;border-top:1px solid #222;font-size:.9rem}
+footer a{color:#c9a227;text-decoration:none}
+.galeria{text-align:center;color:#888;border:1px dashed #333;border-radius:12px;padding:26px}
+</style>
+</head>
+<body>
+<header>
+<h1>MTBARBEIRO</h1>
+<p>Corte, barba e estilo no Henrique Jorge — Fortaleza/CE</p>
+<a class="btn" href="#agendar">Agende seu horário</a>
+</header>
+<section>
+<h2>SERVIÇOS</h2>
+<div class="grid"><div class="card"><h3>Corte</h3><p class="preco">R$ 30</p></div><div class="card"><h3>Barba</h3><p class="preco">R$ 20</p></div><div class="card"><h3>Combo Corte + Barba</h3><p class="preco">R$ 45</p></div><div class="card"><h3>Sobrancelha</h3><p class="preco">R$ 5</p></div></div>
+</section>
+<section id="agendar">
+<h2>AGENDE SEU HORÁRIO</h2>
+<form onsubmit="return enviar(event)">
+<label>Serviço<select id="servico"><option value="Corte — R$ 30">Corte — R$ 30</option><option value="Barba — R$ 20">Barba — R$ 20</option><option value="Combo Corte + Barba — R$ 45">Combo Corte + Barba — R$ 45</option><option value="Sobrancelha — R$ 5">Sobrancelha — R$ 5</option></select></label>
+<label>Seu nome<input id="nome" type="text" placeholder="Ex.: Carlos" required></label>
+<label>Dia<input id="dia" type="date" required></label>
+<label>Horário<select id="hora">
+<option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option>
+<option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option>
+<option>17:00</option><option>18:00</option>
+</select></label>
+<button class="btn" type="submit">Confirmar pelo WhatsApp</button>
+</form>
+</section>
+<section>
+<h2>GALERIA</h2>
+<div class="galeria">Fotos dos cortes em breve 📸</div>
+</section>
+<section>
+<h2>ONDE ESTAMOS</h2>
+<p style="text-align:center;margin-bottom:14px">Rua Professor Edgar de Arruda, 1654 — Henrique Jorge, Fortaleza/CE</p>
+<iframe loading="lazy" src="https://www.google.com/maps?q=Rua+Professor+Edgar+de+Arruda,+1654+-+Henrique+Jorge,+Fortaleza+-+CE&output=embed" title="Mapa da MTBARBEIRO"></iframe>
+<p style="text-align:center;margin-top:14px"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Rua+Professor+Edgar+de+Arruda,+1654+-+Henrique+Jorge,+Fortaleza+-+CE" target="_blank" rel="noopener">Traçar rota até aqui</a></p>
+</section>
+<footer>
+<p>Siga a gente: <a href="https://www.instagram.com/_mt08571" target="_blank" rel="noopener">@_mt08571</a></p>
+<p style="margin-top:8px">MTBARBEIRO — Rua Professor Edgar de Arruda, 1654 — Henrique Jorge, Fortaleza/CE</p>
+</footer>
+<script>
+function enviar(e){e.preventDefault();
+var s=document.getElementById('servico').value,n=document.getElementById('nome').value,d=document.getElementById('dia').value,h=document.getElementById('hora').value;
+var partes=d.split('-');var dia=partes[2]+'/'+partes[1]+'/'+partes[0];
+var msg='Olá! Sou '+n+'. Quero agendar: '+s+' no dia '+dia+' às '+h+'. Pode confirmar?';
+alert('Agendamento pelo WhatsApp em ativação — por enquanto chama a gente no Instagram @_mt08571');return false;}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script>
+</body>
+</html>
