@@ -88,8 +88,9 @@ var dadosMsg='';
 function enviar(e){e.preventDefault();
 var s=document.getElementById('servico').value,n=document.getElementById('nome').value,d=document.getElementById('dia').value,h=document.getElementById('hora').value;
 var partes=d.split('-');var dia=partes[2]+'/'+partes[1]+'/'+partes[0];
-dadosMsg='Olá! Sou '+n+'. Quero agendar: '+s+' no dia '+dia+' às '+h+'. Pode confirmar?';
+dadosMsg='✂️ *NOVO AGENDAMENTO — MTBARBEIRO*\n\n👤 *Cliente:* '+n+'\n💈 *Serviço:* '+s+'\n📅 *Dia:* '+dia+'\n🕐 *Horário:* '+h+'\n\nPode confirmar, por favor? 🙏';
 desenharCartao(s,n,dia,h);
+salvarAgendamento(s,n,d,h);
 var box=document.getElementById('cartaoBox');box.style.display='block';
 setTimeout(function(){box.scrollIntoView({behavior:'smooth',block:'center'});},80);
 return false;}
@@ -126,6 +127,14 @@ x.textAlign='center';x.strokeStyle='#c9a227';x.lineWidth=3;x.beginPath();x.moveT
 x.fillStyle='#cccccc';x.font='30px Arial';
 x.fillText('Rua Professor Edgar de Arruda, 1654 — Henrique Jorge',540,1452);
 x.fillStyle='#c9a227';x.fillText('@_mt08571',540,1498);}
+// ===== Banco de dados (Supabase do MT) — preencher quando o projeto dele existir =====
+var SB_URL='PREENCHER_URL_DO_PROJETO';
+var SB_KEY='PREENCHER_CHAVE_ANON';
+function salvarAgendamento(s,n,dISO,h){
+if(SB_URL.indexOf('http')!==0)return;
+var preco=0,serv=s;var p=s.split(' — R$ ');
+if(p.length===2){serv=p[0];preco=parseFloat(p[1].replace(',','.'))||0;}
+fetch(SB_URL+'/rest/v1/agendamentos',{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({servico:serv,preco:preco,cliente_nome:n,dia:dISO,hora:h,status:'pendente'})}).catch(function(){});}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script>
 </body>
