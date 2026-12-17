@@ -82,7 +82,7 @@ function enviar(e){e.preventDefault();
 var s=document.getElementById('servico').value,n=document.getElementById('nome').value,d=document.getElementById('dia').value,h=document.getElementById('hora').value;
 var partes=d.split('-');var dia=partes[2]+'/'+partes[1]+'/'+partes[0];
 var msg='Olá! Sou '+n+'. Quero agendar: '+s+' no dia '+dia+' às '+h+'. Pode confirmar?';
-alert('Agendamento pelo WhatsApp em ativação — por enquanto chama a gente no Instagram @_mt08571');return false;}
+window.open('https://wa.me/5585996971773?text='+encodeURIComponent(msg),'_blank');return false;}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script>
 </body>
