@@ -62,6 +62,12 @@ footer a{color:#c9a227;text-decoration:none}
 </select></label>
 <button class="btn" type="submit">Confirmar pelo WhatsApp</button>
 </form>
+<div id="cartaoBox" style="display:none;max-width:480px;margin:20px auto 0;text-align:center">
+<canvas id="cartao" width="1080" height="1560" style="width:100%;max-width:360px;border-radius:14px"></canvas>
+<p style="margin:14px 0 10px;color:#ccc">Pronto! Agora envia pro MT pra fechar:</p>
+<button class="btn" type="button" onclick="enviarWhats()" style="width:100%;margin-bottom:10px">Enviar confirmação no WhatsApp</button>
+<button class="btn" type="button" onclick="compartilharImagem()" style="width:100%;background:#333;color:#fff">Compartilhar a imagem</button>
+</div>
 </section>
 <section>
 <h2>GALERIA</h2>
@@ -78,11 +84,48 @@ footer a{color:#c9a227;text-decoration:none}
 <p style="margin-top:8px">MTBARBEIRO — Rua Professor Edgar de Arruda, 1654 — Henrique Jorge, Fortaleza/CE</p>
 </footer>
 <script>
+var dadosMsg='';
 function enviar(e){e.preventDefault();
 var s=document.getElementById('servico').value,n=document.getElementById('nome').value,d=document.getElementById('dia').value,h=document.getElementById('hora').value;
 var partes=d.split('-');var dia=partes[2]+'/'+partes[1]+'/'+partes[0];
-var msg='Olá! Sou '+n+'. Quero agendar: '+s+' no dia '+dia+' às '+h+'. Pode confirmar?';
-window.open('https://wa.me/5585996971773?text='+encodeURIComponent(msg),'_blank');return false;}
+dadosMsg='Olá! Sou '+n+'. Quero agendar: '+s+' no dia '+dia+' às '+h+'. Pode confirmar?';
+desenharCartao(s,n,dia,h);
+var box=document.getElementById('cartaoBox');box.style.display='block';
+setTimeout(function(){box.scrollIntoView({behavior:'smooth',block:'center'});},80);
+return false;}
+function enviarWhats(){window.open('https://wa.me/5585996971773?text='+encodeURIComponent(dadosMsg),'_blank');}
+function compartilharImagem(){
+var c=document.getElementById('cartao');
+c.toBlob(function(b){
+if(!b)return;
+var f=new File([b],'agendamento-mtbarbeiro.png',{type:'image/png'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Agendamento MTBARBEIRO'}).catch(function(){});}
+else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='agendamento-mtbarbeiro.png';document.body.appendChild(a);a.click();a.remove();}
+});}
+function desenharCartao(s,n,dia,h){
+var c=document.getElementById('cartao'),x=c.getContext('2d');
+x.fillStyle='#0a0a0a';x.fillRect(0,0,1080,1560);
+x.strokeStyle='#c9a227';x.lineWidth=6;x.strokeRect(36,36,1008,1488);
+x.lineWidth=2;x.strokeRect(58,58,964,1444);
+x.textAlign='center';
+x.fillStyle='#c9a227';x.font='bold 92px Arial';x.fillText('MTBARBEIRO',540,215);
+x.fillStyle='#dddddd';x.font='34px Arial';x.fillText('BARBEARIA • HENRIQUE JORGE',540,278);
+x.beginPath();x.arc(540,448,95,0,Math.PI*2);x.strokeStyle='#c9a227';x.lineWidth=8;x.stroke();
+x.beginPath();x.moveTo(478,450);x.lineTo(528,502);x.lineTo(612,394);x.lineWidth=15;x.lineCap='round';x.lineJoin='round';x.stroke();
+x.fillStyle='#ffffff';x.font='bold 66px Arial';
+x.fillText('AGENDAMENTO',540,645);x.fillText('CONFIRMADO',540,720);
+x.fillStyle='#bbbbbb';x.font='32px Arial';x.fillText('Aguardando a confirmação do MT no WhatsApp',540,782);
+x.strokeStyle='#c9a227';x.lineWidth=3;x.beginPath();x.moveTo(240,830);x.lineTo(840,830);x.stroke();
+var campos=[['SERVIÇO',s],['CLIENTE',n],['DIA',dia],['HORÁRIO',h]],y=905;
+campos.forEach(function(L){
+x.textAlign='left';x.fillStyle='#999999';x.font='32px Arial';x.fillText(L[0],150,y);
+x.fillStyle='#ffffff';var tam=46;x.font='bold '+tam+'px Arial';
+while(x.measureText(L[1]).width>780&&tam>26){tam-=2;x.font='bold '+tam+'px Arial';}
+x.fillText(L[1],150,y+56);y+=128;});
+x.textAlign='center';x.strokeStyle='#c9a227';x.lineWidth=3;x.beginPath();x.moveTo(240,1400);x.lineTo(840,1400);x.stroke();
+x.fillStyle='#cccccc';x.font='30px Arial';
+x.fillText('Rua Professor Edgar de Arruda, 1654 — Henrique Jorge',540,1452);
+x.fillStyle='#c9a227';x.fillText('@_mt08571',540,1498);}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script>
 </body>
